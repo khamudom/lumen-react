@@ -1,6 +1,5 @@
 import {
   forwardRef,
-  useEffect,
   useId,
   useRef,
   type DialogHTMLAttributes,
@@ -10,11 +9,14 @@ import {
 import { createPortal } from "react-dom";
 import { cn } from "../../utils/cn";
 import { mergeRefs } from "../../utils/mergeRefs";
+import { useDismiss } from "../../utils/useDismiss";
 import { useModalFocus } from "../../utils/useModalFocus";
 import "./AlertDialog.css";
 
-export interface AlertDialogProps
-  extends Omit<DialogHTMLAttributes<HTMLDialogElement>, "title"> {
+export interface AlertDialogProps extends Omit<
+  DialogHTMLAttributes<HTMLDialogElement>,
+  "title"
+> {
   open: boolean;
   onOpenChange?: (open: boolean) => void;
   title?: ReactNode;
@@ -64,21 +66,14 @@ export const AlertDialog = forwardRef<HTMLDialogElement, AlertDialogProps>(
       returnFocusRef,
     });
 
-    useEffect(() => {
-      if (!open) {
-        return undefined;
-      }
-
-      const handleKeyDown = (event: KeyboardEvent) => {
-        if (event.key === "Escape") {
-          onOpenChange?.(false);
-          onCancel?.();
-        }
-      };
-
-      document.addEventListener("keydown", handleKeyDown);
-      return () => document.removeEventListener("keydown", handleKeyDown);
-    }, [onCancel, onOpenChange, open]);
+    useDismiss({
+      enabled: open,
+      layerRef: dialogRef,
+      onEscape: () => {
+        onOpenChange?.(false);
+        onCancel?.();
+      },
+    });
 
     if (!open) {
       return null;

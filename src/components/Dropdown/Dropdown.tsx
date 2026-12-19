@@ -1,26 +1,21 @@
 import {
-  createContext,
-  type DetailsHTMLAttributes,
   forwardRef,
-  useContext,
-  useId,
-  useState,
+  useEffect,
   type ButtonHTMLAttributes,
+  type HTMLAttributes,
   type ReactNode,
 } from "react";
+import { Menu, MenuItem } from "../Menu";
+import { Popover, PopoverContent, PopoverTrigger } from "../Popover";
 import { cn } from "../../utils/cn";
+import { warnDeprecated } from "../../utils/warnDeprecated";
 import "./Dropdown.css";
 
 type DropdownAlign = "start" | "end";
 export type DropdownTriggerShape = "default" | "circle";
 
-interface DropdownContextValue {
-  close: () => void;
-}
-
-const DropdownContext = createContext<DropdownContextValue | null>(null);
-
-export interface DropdownProps extends DetailsHTMLAttributes<HTMLDetailsElement> {
+export interface DropdownProps extends Omit<HTMLAttributes<HTMLElement>, "children"> {
+  /** @deprecated Use `Popover` with `Menu` instead. */
   trigger: ReactNode;
   children?: ReactNode;
   open?: boolean;
@@ -31,13 +26,31 @@ export interface DropdownProps extends DetailsHTMLAttributes<HTMLDetailsElement>
   triggerShape?: DropdownTriggerShape;
 }
 
-export interface DropdownItemProps
-  extends ButtonHTMLAttributes<HTMLButtonElement> {
+export interface DropdownItemProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   children?: ReactNode;
   closeOnSelect?: boolean;
 }
 
-export const Dropdown = forwardRef<HTMLDetailsElement, DropdownProps>(
+/**
+ * @deprecated Use `Popover` and `Menu` for an action menu.
+ * Use `Collapsible` when the content should stay in the page flow.
+ *
+ * The root is no longer a `<details>` element. `open`, `defaultOpen`,
+ * `onOpenChange`, `align`, `trigger`, and `triggerShape` still work.
+ *
+ * @example
+ * ```tsx
+ * <Popover>
+ *   <PopoverTrigger hasPopup="menu">Actions</PopoverTrigger>
+ *   <PopoverContent align="start">
+ *     <Menu aria-label="Actions">
+ *       <MenuItem>Edit</MenuItem>
+ *     </Menu>
+ *   </PopoverContent>
+ * </Popover>
+ * ```
+ */
+export const Dropdown = forwardRef<HTMLElement, DropdownProps>(
   (
     {
       trigger,
@@ -48,90 +61,64 @@ export const Dropdown = forwardRef<HTMLDetailsElement, DropdownProps>(
       align = "start",
       triggerShape = "default",
       className,
-      onToggle,
       ...props
     },
     ref,
   ) => {
-    const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen);
-    const menuId = useId();
-    const isOpen = open ?? uncontrolledOpen;
-
-    const setOpen = (nextOpen: boolean) => {
-      if (open === undefined) {
-        setUncontrolledOpen(nextOpen);
-      }
-
-      onOpenChange?.(nextOpen);
-    };
+    useEffect(() => {
+      warnDeprecated(
+        "Dropdown",
+        "Popover and Menu. Use Collapsible for in-flow disclosure",
+      );
+    }, []);
 
     return (
-      <DropdownContext.Provider value={{ close: () => setOpen(false) }}>
-        <details
-          ref={ref}
-          open={isOpen}
-          className={cn("lumen-dropdown", className)}
-          data-open={isOpen || undefined}
-          onToggle={(event) => {
-            onToggle?.(event);
-            const nextOpen = event.currentTarget.open;
-            if (!event.defaultPrevented && nextOpen !== isOpen) {
-              setOpen(nextOpen);
-            }
-          }}
-          {...props}
-        >
-          <summary
-            className={cn(
-              "lumen-dropdown__trigger",
-              triggerShape !== "default" && `lumen-dropdown__trigger--${triggerShape}`,
-            )}
-            aria-haspopup="menu"
-            aria-expanded={isOpen}
-            aria-controls={menuId}
-          >
-            {trigger}
-          </summary>
-          {isOpen && (
-            <div
-              id={menuId}
-              role="menu"
-              className={cn(
-                "lumen-dropdown__content",
-                `lumen-dropdown__content--${align}`,
-              )}
-            >
-              {children}
-            </div>
+      <Popover
+        {...props}
+        ref={ref}
+        open={open}
+        defaultOpen={defaultOpen}
+        onOpenChange={onOpenChange}
+        className={cn("lumen-dropdown", className)}
+      >
+        <PopoverTrigger
+          hasPopup="menu"
+          className={cn(
+            "lumen-dropdown__trigger",
+            triggerShape !== "default" && `lumen-dropdown__trigger--${triggerShape}`,
           )}
-        </details>
-      </DropdownContext.Provider>
+        >
+          {trigger}
+        </PopoverTrigger>
+        <PopoverContent
+          align={align}
+          className={cn("lumen-dropdown__content", `lumen-dropdown__content--${align}`)}
+        >
+          <Menu>{children}</Menu>
+        </PopoverContent>
+      </Popover>
     );
   },
 );
 
 Dropdown.displayName = "Dropdown";
 
+/**
+ * @deprecated Use `MenuItem` inside `Menu`.
+ */
 export const DropdownItem = forwardRef<HTMLButtonElement, DropdownItemProps>(
-  ({ children, closeOnSelect = true, className, onClick, type = "button", ...props }, ref) => {
-    const context = useContext(DropdownContext);
+  ({ closeOnSelect = true, className, ...props }, ref) => {
+    useEffect(() => {
+      warnDeprecated("DropdownItem", "MenuItem");
+    }, []);
 
     return (
-      <button
-        ref={ref}
-        type={type}
-        role="menuitem"
-        className={cn("lumen-dropdown__item", className)}
-        onClick={(event) => {
-          onClick?.(event);
-          if (!event.defaultPrevented && closeOnSelect) {
-            context?.close();
-          }
-        }}
+      <MenuItem
         {...props}
-      >
-        {children}
-      </button>
+        ref={ref}
+        closeOnSelect={closeOnSelect}
+        className={cn("lumen-dropdown__item", className)}
+      />
     );
   },
 );

@@ -26,7 +26,11 @@ export { AlertDialog } from "./components/AlertDialog";
 export type { AlertDialogProps } from "./components/AlertDialog";
 
 export { Avatar, AvatarFallback, AvatarImage } from "./components/Avatar";
-export type { AvatarFallbackProps, AvatarImageProps, AvatarProps } from "./components/Avatar";
+export type {
+  AvatarFallbackProps,
+  AvatarImageProps,
+  AvatarProps,
+} from "./components/Avatar";
 
 export { Badge } from "./components/Badge";
 export type { BadgeAppearance, BadgeProps, BadgeVariant } from "./components/Badge";
@@ -109,8 +113,28 @@ export type { InputProps } from "./components/Input";
 export { Label } from "./components/Label";
 export type { LabelProps } from "./components/Label";
 
-export { Menu, MenuItem } from "./components/Menu";
-export type { MenuItemProps, MenuProps } from "./components/Menu";
+export {
+  Menu,
+  MenuCheckboxItem,
+  MenuGroup,
+  MenuItem,
+  MenuLabel,
+  MenuRadioGroup,
+  MenuRadioItem,
+  MenuSeparator,
+  MenuSub,
+  MenuSubContent,
+  MenuSubTrigger,
+  MenuTrigger,
+} from "./components/Menu";
+export type {
+  MenuCheckboxItemProps,
+  MenuGroupProps,
+  MenuItemProps,
+  MenuProps,
+  MenuRadioGroupProps,
+  MenuRadioItemProps,
+} from "./components/Menu";
 
 export {
   Pagination,
@@ -130,6 +154,16 @@ export type {
   PaginationPreviousProps,
   PaginationProps,
 } from "./components/Pagination";
+
+export { Popover, PopoverContent, PopoverTrigger } from "./components/Popover";
+export type {
+  PopoverAlign,
+  PopoverContentProps,
+  PopoverHasPopup,
+  PopoverProps,
+  PopoverSide,
+  PopoverTriggerProps,
+} from "./components/Popover";
 
 export { Progress } from "./components/Progress";
 export type { ProgressProps } from "./components/Progress";
@@ -200,12 +234,7 @@ export type {
 export { Tooltip } from "./components/Tooltip";
 export type { TooltipPlacement, TooltipProps } from "./components/Tooltip";
 
-export {
-  ThemeProvider,
-  applyTheme,
-  getSystemTheme,
-  useTheme,
-} from "./theme";
+export { ThemeProvider, applyTheme, getSystemTheme, useTheme } from "./theme";
 export type {
   LumenTheme,
   ResolvedTheme,
