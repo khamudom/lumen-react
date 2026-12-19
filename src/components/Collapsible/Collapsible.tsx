@@ -1,15 +1,16 @@
 import {
   createContext,
   forwardRef,
+  useCallback,
   useContext,
   useId,
   useMemo,
-  useState,
   type ButtonHTMLAttributes,
   type HTMLAttributes,
   type ReactNode,
 } from "react";
 import { cn } from "../../utils/cn";
+import { useControllableState } from "../../utils/useControllableState";
 import "./Collapsible.css";
 
 interface CollapsibleContextValue {
@@ -37,30 +38,28 @@ export interface CollapsibleContentProps extends HTMLAttributes<HTMLDivElement> 
 }
 
 export const Collapsible = forwardRef<HTMLDivElement, CollapsibleProps>(
-  (
-    { children, open, defaultOpen = false, onOpenChange, className, ...props },
-    ref,
-  ) => {
+  ({ children, open, defaultOpen = false, onOpenChange, className, ...props }, ref) => {
     const generatedId = useId();
     const triggerId = `${generatedId}-trigger`;
     const contentId = `${generatedId}-content`;
-    const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen);
-    const isOpen = open ?? uncontrolledOpen;
+    const [openState, setOpen] = useControllableState({
+      value: open,
+      defaultValue: defaultOpen,
+      onChange: onOpenChange,
+    });
+    const isOpen = openState ?? false;
+    const toggle = useCallback(() => {
+      setOpen(!isOpen);
+    }, [isOpen, setOpen]);
 
     const contextValue = useMemo<CollapsibleContextValue>(
       () => ({
         open: isOpen,
         contentId,
         triggerId,
-        toggle: () => {
-          const nextOpen = !isOpen;
-          if (open === undefined) {
-            setUncontrolledOpen(nextOpen);
-          }
-          onOpenChange?.(nextOpen);
-        },
+        toggle,
       }),
-      [contentId, isOpen, onOpenChange, open, triggerId],
+      [contentId, isOpen, toggle, triggerId],
     );
 
     return (

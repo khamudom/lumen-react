@@ -6,6 +6,14 @@ const meta: Meta<typeof Dropdown> = {
   title: "Components/Dropdown",
   component: Dropdown,
   tags: ["autodocs"],
+  parameters: {
+    docs: {
+      description: {
+        component:
+          "Deprecated. Use Popover with Menu for action menus, and Collapsible when the content should stay in the page flow. Dropdown remains as a compatibility wrapper around Popover and Menu.",
+      },
+    },
+  },
   argTypes: {
     align: {
       control: "radio",

@@ -1,0 +1,10 @@
+.lumen-overlay {
+  min-width: 8rem;
+  padding: var(--lumen-spacing-1);
+  font-family: var(--lumen-font-family);
+  color: var(--lumen-color-text);
+  background: var(--lumen-color-surface);
+  border: 1px solid var(--lumen-color-border);
+  border-radius: var(--lumen-radius-md);
+  box-shadow: var(--lumen-shadow-md);
+}

@@ -14,6 +14,7 @@ import { createPortal } from "react-dom";
 import { cn } from "../../utils/cn";
 import { restoreFocus } from "../../utils/focus";
 import { mergeRefs } from "../../utils/mergeRefs";
+import { useDismiss } from "../../utils/useDismiss";
 import { useModalFocus } from "../../utils/useModalFocus";
 import "./Drawer.css";
 
@@ -145,20 +146,13 @@ export const Drawer = forwardRef<HTMLDialogElement, DrawerProps>(
       restoreFocus(returnFocusRef?.current ?? previouslyFocusedRef.current);
     }, [isPresent, returnFocus, returnFocusRef]);
 
-    useEffect(() => {
-      if (!open) {
-        return undefined;
-      }
-
-      const handleKeyDown = (event: KeyboardEvent) => {
-        if (event.key === "Escape") {
-          onOpenChange?.(false);
-        }
-      };
-
-      document.addEventListener("keydown", handleKeyDown);
-      return () => document.removeEventListener("keydown", handleKeyDown);
-    }, [onOpenChange, open]);
+    useDismiss({
+      enabled: open,
+      layerRef: dialogRef,
+      onEscape: () => {
+        onOpenChange?.(false);
+      },
+    });
 
     if (!isPresent) {
       return null;
@@ -200,31 +194,31 @@ export const Drawer = forwardRef<HTMLDialogElement, DrawerProps>(
             onTransitionEnd={handleDrawerTransitionEnd}
             {...props}
           >
-          {!hideCloseButton && (
-            <button
-              type="button"
-              className="lumen-drawer__close"
-              aria-label="Close drawer"
-              onClick={() => onOpenChange?.(false)}
-            >
-              ×
-            </button>
-          )}
-          {(heading || description) && (
-            <div className="lumen-drawer__header">
-              {heading && (
-                <h2 id={headingId} className="lumen-drawer__heading">
-                  {heading}
-                </h2>
-              )}
-              {description && (
-                <p id={descriptionId} className="lumen-drawer__description">
-                  {description}
-                </p>
-              )}
-            </div>
-          )}
-          <div className="lumen-drawer__body">{children}</div>
+            {!hideCloseButton && (
+              <button
+                type="button"
+                className="lumen-drawer__close"
+                aria-label="Close drawer"
+                onClick={() => onOpenChange?.(false)}
+              >
+                ×
+              </button>
+            )}
+            {(heading || description) && (
+              <div className="lumen-drawer__header">
+                {heading && (
+                  <h2 id={headingId} className="lumen-drawer__heading">
+                    {heading}
+                  </h2>
+                )}
+                {description && (
+                  <p id={descriptionId} className="lumen-drawer__description">
+                    {description}
+                  </p>
+                )}
+              </div>
+            )}
+            <div className="lumen-drawer__body">{children}</div>
           </dialog>
         </div>
       </div>,

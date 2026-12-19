@@ -39,9 +39,24 @@ describe("Dropdown", () => {
       </Dropdown>,
     );
 
-    expect(screen.getByText("Account")).toHaveClass(
-      "lumen-dropdown__trigger--circle",
+    expect(screen.getByText("Account")).toHaveClass("lumen-dropdown__trigger--circle");
+  });
+
+  it("moves focus into the menu with the arrow keys", async () => {
+    const user = userEvent.setup();
+    render(
+      <Dropdown trigger="Actions">
+        <DropdownItem>Edit</DropdownItem>
+        <DropdownItem>Delete</DropdownItem>
+      </Dropdown>,
     );
+
+    await user.tab();
+    await user.keyboard("{ArrowDown}");
+    expect(screen.getByRole("menuitem", { name: "Edit" })).toHaveFocus();
+
+    await user.keyboard("{ArrowDown}");
+    expect(screen.getByRole("menuitem", { name: "Delete" })).toHaveFocus();
   });
 
   it("supports controlled open state", () => {
@@ -51,9 +66,6 @@ describe("Dropdown", () => {
       </Dropdown>,
     );
 
-    expect(screen.getByText("Actions")).toHaveAttribute(
-      "aria-expanded",
-      "true",
-    );
+    expect(screen.getByText("Actions")).toHaveAttribute("aria-expanded", "true");
   });
 });

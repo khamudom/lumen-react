@@ -1,7 +1,6 @@
 import {
   type DialogHTMLAttributes,
   forwardRef,
-  useEffect,
   useId,
   useRef,
   type ReactNode,
@@ -10,6 +9,7 @@ import {
 import { createPortal } from "react-dom";
 import { cn } from "../../utils/cn";
 import { mergeRefs } from "../../utils/mergeRefs";
+import { useDismiss } from "../../utils/useDismiss";
 import { useModalFocus } from "../../utils/useModalFocus";
 import "./Dialog.css";
 
@@ -62,20 +62,13 @@ export const Dialog = forwardRef<HTMLDialogElement, DialogProps>(
       returnFocusRef,
     });
 
-    useEffect(() => {
-      if (!open) {
-        return undefined;
-      }
-
-      const handleKeyDown = (event: KeyboardEvent) => {
-        if (event.key === "Escape") {
-          onOpenChange?.(false);
-        }
-      };
-
-      document.addEventListener("keydown", handleKeyDown);
-      return () => document.removeEventListener("keydown", handleKeyDown);
-    }, [onOpenChange, open]);
+    useDismiss({
+      enabled: open,
+      layerRef: dialogRef,
+      onEscape: () => {
+        onOpenChange?.(false);
+      },
+    });
 
     if (!open) {
       return null;
