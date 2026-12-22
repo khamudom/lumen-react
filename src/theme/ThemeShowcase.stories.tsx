@@ -139,6 +139,7 @@ function ComponentSamples() {
 
 const meta: Meta = {
   title: "Foundation/Theme",
+  tags: ["autodocs"],
   parameters: {
     layout: "fullscreen",
     docs: {

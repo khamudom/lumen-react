@@ -1,0 +1,28 @@
+import { Meta, Controls, Primary } from "@storybook/blocks";
+import * as ToolbarStories from "./Toolbar.stories";
+
+<Meta of={ToolbarStories} name="Overview" />
+
+# Toolbar
+
+**What:** Group of related controls. The root uses `role="toolbar"`. Compose `ToolbarGroup` and `ToolbarSeparator`. `orientation` is `horizontal` or `vertical`.
+
+## Do
+
+- Name the toolbar with `aria-label` or `aria-labelledby`.
+- Group related actions with `ToolbarGroup`.
+
+## Don't
+
+- Don't put unrelated page navigation in a toolbar.
+- Don't use Toolbar as a substitute for `Menu`.
+
+## API
+
+Native HTML attributes are forwarded where the component extends them.
+
+<Controls />
+
+## Example
+
+<Primary />

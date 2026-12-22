@@ -14,7 +14,6 @@ const appearances: BadgeAppearance[] = ["filled", "tint", "outline", "ghost"];
 const meta: Meta<typeof Badge> = {
   title: "Components/Badge",
   component: Badge,
-  tags: ["autodocs"],
   parameters: {
     docs: {
       description: {

@@ -9,15 +9,17 @@ import {
 const meta: Meta<typeof Breadcrumb> = {
   title: "Components/Breadcrumb",
   component: Breadcrumb,
-  tags: ["autodocs"],
 };
 
 export default meta;
 type Story = StoryObj<typeof Breadcrumb>;
 
 export const Default: Story = {
-  render: () => (
-    <Breadcrumb>
+  args: {
+    label: "Breadcrumb",
+  },
+  render: (args) => (
+    <Breadcrumb {...args}>
       <BreadcrumbItem>
         <BreadcrumbLink href="/">Home</BreadcrumbLink>
         <BreadcrumbSeparator />

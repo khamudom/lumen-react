@@ -6,7 +6,6 @@ import { Dialog } from "./Dialog";
 const meta: Meta<typeof Dialog> = {
   title: "Components/Dialog",
   component: Dialog,
-  tags: ["autodocs"],
   parameters: {
     docs: {
       description: {
@@ -21,20 +20,21 @@ export default meta;
 type Story = StoryObj<typeof Dialog>;
 
 export const Default: Story = {
-  render: () => {
+  args: {
+    heading: "Invite teammate",
+    description: "Send an invitation to collaborate in your workspace.",
+    children: <p>Use this area for form fields, summaries, or confirmation copy.</p>,
+  },
+  argTypes: {
+    open: { control: false },
+  },
+  render: function Default(args) {
     const [open, setOpen] = useState(false);
 
     return (
       <>
         <Button onClick={() => setOpen(true)}>Open dialog</Button>
-        <Dialog
-          open={open}
-          onOpenChange={setOpen}
-          heading="Invite teammate"
-          description="Send an invitation to collaborate in your workspace."
-        >
-          <p>Use this area for form fields, summaries, or confirmation copy.</p>
-        </Dialog>
+        <Dialog {...args} open={open} onOpenChange={setOpen} />
       </>
     );
   },

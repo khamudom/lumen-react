@@ -1,0 +1,33 @@
+import { Meta, Controls, Primary } from "@storybook/blocks";
+import * as RadioGroupStories from "./RadioGroup.stories";
+
+<Meta of={RadioGroupStories} name="Overview" />
+
+# RadioGroup
+
+**What:** Single-choice set of native radios. The root is a fieldset with `role="radiogroup"`. Each `RadioGroupItem` takes a `value`, optional `label`, and optional `helperText`.
+
+## Do
+
+- Name the group with a visible legend or `aria-label`.
+- Use `defaultValue` for an uncontrolled group, or `value` and `onValueChange` for a controlled group.
+- Give every item a `label`.
+
+## Don't
+
+- Don't put unrelated choices in one group.
+- Don't use RadioGroup for actions; use `Menu` or buttons.
+
+## Keyboard
+
+Arrow keys move and select within the group, following native radio behavior.
+
+## API
+
+Fieldset attributes are forwarded. `orientation` is `vertical` or `horizontal`. Selection changes are reported with `onValueChange`.
+
+<Controls />
+
+## Example
+
+<Primary />

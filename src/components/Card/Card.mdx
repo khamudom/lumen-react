@@ -1,0 +1,29 @@
+import { Meta, Controls, Primary } from "@storybook/blocks";
+import * as CardStories from "./Card.stories";
+
+<Meta of={CardStories} name="Overview" />
+
+# Card
+
+**What:** Surface for grouping related content. Compose with `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, and `CardFooter`.
+
+## Do
+
+- Use `CardTitle` for the heading; set `as` when the page outline needs a different heading level.
+- Use `interactive` for a hoverable tile, and still provide a real link or button for the action.
+- Use `noPadding` when the content should sit flush with the card edge.
+
+## Don't
+
+- Don't make the whole card the only hit target without a named control inside it.
+- Don't nest cards for ordinary grouping.
+
+## API
+
+Native HTML attributes are forwarded where the component extends them. `CardTitle` defaults to `h3`.
+
+<Controls />
+
+## Example
+
+<Primary />

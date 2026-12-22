@@ -1,0 +1,32 @@
+import { Meta, Controls, Primary, Canvas } from "@storybook/blocks";
+import * as SkeletonStories from "./Skeleton.stories";
+
+<Meta of={SkeletonStories} name="Overview" />
+
+# Skeleton
+
+**What:** Placeholder block for content that is still loading. Hidden from assistive tech with `aria-hidden`. Size it with CSS or `style`.
+
+## Do
+
+- Match the approximate size of the content it replaces.
+- Announce loading on a parent region when the wait needs to be spoken.
+
+## Don't
+
+- Don't leave skeletons on screen after the content is ready.
+- Don't use Skeleton as decoration.
+
+## API
+
+Native HTML attributes are forwarded where the component extends them.
+
+<Controls />
+
+## Example
+
+<Primary />
+
+## Card placeholder
+
+<Canvas of={SkeletonStories.CardPlaceholder} />

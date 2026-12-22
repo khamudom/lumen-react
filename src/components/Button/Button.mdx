@@ -1,0 +1,33 @@
+import { Meta, Controls, Primary, Canvas } from "@storybook/blocks";
+import * as ButtonStories from "./Button.stories";
+
+<Meta of={ButtonStories} name="Overview" />
+
+# Button
+
+**What:** Native button with `primary`, `secondary`, `outline`, `ghost`, and `destructive` variants. Supports `loading`, an optional `icon`, and `fullWidth`. Defaults to `type="button"`.
+
+## Do
+
+- Use `variant="destructive"` for destructive actions.
+- Set `loading` while an action is in flight; the button disables itself and sets `aria-busy`.
+- Give icon-only buttons an accessible name.
+
+## Don't
+
+- Don't treat destructive styling as confirmation; confirm irreversible actions with `AlertDialog`.
+- Don't rely on color alone to convey the action.
+
+## API
+
+Native button attributes are forwarded. `type` defaults to `button`.
+
+<Controls />
+
+## Example
+
+<Primary />
+
+## Variants
+
+<Canvas of={ButtonStories.AllVariants} />

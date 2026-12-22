@@ -1,0 +1,32 @@
+import { Meta, Controls, Primary } from "@storybook/blocks";
+import * as TooltipStories from "./Tooltip.stories";
+
+<Meta of={TooltipStories} name="Overview" />
+
+# Tooltip
+
+**What:** Short description shown on hover and keyboard focus. Pass `trigger` and `content`. `placement` is `top`, `right`, `bottom`, or `left`. The content uses `role="tooltip"` and is referenced with `aria-describedby`.
+
+## Do
+
+- Keep the accessible name on the trigger control; the tip describes it.
+- Use Tooltip for supplementary text.
+
+## Don't
+
+- Don't put interactive content or anything essential in a tooltip.
+- Don't use it for status or errors.
+
+## Keyboard
+
+Focus shows it. Blur hides it.
+
+## API
+
+Native HTML attributes are forwarded to the wrapper except `content`.
+
+<Controls />
+
+## Example
+
+<Primary />

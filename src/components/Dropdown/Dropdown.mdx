@@ -1,0 +1,28 @@
+import { Meta, Controls, Primary } from "@storybook/blocks";
+import * as DropdownStories from "./Dropdown.stories";
+
+<Meta of={DropdownStories} name="Overview" />
+
+# Dropdown
+
+**What:** Deprecated compatibility wrapper around `Popover` and `Menu`. Pass `trigger` and `DropdownItem` children. Prefer `Popover` with `Menu` for new work, and `Collapsible` when the content should stay in the page flow.
+
+## Do
+
+- Keep existing Dropdown usage working while you migrate.
+- Use `triggerShape="circle"` for avatar or icon menus that still use this API.
+
+## Don't
+
+- Don't add new Dropdown usage; compose `Popover`, `PopoverTrigger`, `PopoverContent`, and `Menu`.
+- Don't use Dropdown for in-flow disclosure; use `Collapsible`.
+
+## API
+
+`open` / `defaultOpen` / `onOpenChange`, `align`, `trigger`, and `triggerShape` still work. `DropdownItem` maps to `MenuItem`.
+
+<Controls />
+
+## Example
+
+<Primary />

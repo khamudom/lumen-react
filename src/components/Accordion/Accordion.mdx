@@ -1,0 +1,29 @@
+import { Meta, Controls, Primary } from "@storybook/blocks";
+import * as AccordionStories from "./Accordion.stories";
+
+<Meta of={AccordionStories} name="Overview" />
+
+# Accordion
+
+**What:** Disclosure list that keeps one section open at a time. Compose `AccordionItem`, `AccordionTrigger`, and `AccordionContent`. Each item needs a `value`.
+
+## Do
+
+- Give every item a stable `value`.
+- Use `defaultValue` when uncontrolled, or `value` with `onValueChange` when controlled.
+- Set `collapsible` when the open item may be closed.
+
+## Don't
+
+- Don't use Accordion to switch views in place; use `Tabs`.
+- Don't hide essential content that should stay visible.
+
+## API
+
+Native HTML attributes are forwarded where the component extends them. Without `collapsible`, the open item stays open.
+
+<Controls />
+
+## Example
+
+<Primary />

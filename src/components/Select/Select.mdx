@@ -1,0 +1,30 @@
+import { Meta, Controls, Primary } from "@storybook/blocks";
+import * as SelectStories from "./Select.stories";
+
+<Meta of={SelectStories} name="Overview" />
+
+# Select
+
+**What:** Native select with an optional visible `label`, `helperText`, `error`, `placeholder`, and `options`.
+
+## Do
+
+- Provide a visible `label`.
+- Pass `options` as `{ value, label, disabled }`, or supply `<option>` children.
+- Use `helperText` and `error`; they wire `aria-describedby`, and `error` sets `aria-invalid`.
+
+## Don't
+
+- Don't use Select for actions; use `Menu`.
+- Don't use Select for two or three visible choices; use `RadioGroup`.
+- Don't move focus when an error appears.
+
+## API
+
+Native select attributes are forwarded. `placeholder` renders a disabled empty option.
+
+<Controls />
+
+## Example
+
+<Primary />

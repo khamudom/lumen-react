@@ -5,7 +5,6 @@ import { Dropdown, DropdownItem } from "./Dropdown";
 const meta: Meta<typeof Dropdown> = {
   title: "Components/Dropdown",
   component: Dropdown,
-  tags: ["autodocs"],
   parameters: {
     docs: {
       description: {

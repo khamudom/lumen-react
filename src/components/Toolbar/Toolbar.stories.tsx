@@ -5,7 +5,6 @@ import { Toolbar, ToolbarGroup, ToolbarSeparator } from "./Toolbar";
 const meta: Meta<typeof Toolbar> = {
   title: "Components/Toolbar",
   component: Toolbar,
-  tags: ["autodocs"],
   argTypes: {
     orientation: {
       control: "radio",
@@ -18,8 +17,12 @@ export default meta;
 type Story = StoryObj<typeof Toolbar>;
 
 export const Default: Story = {
-  render: () => (
-    <Toolbar aria-label="Editor controls">
+  args: {
+    orientation: "horizontal",
+    "aria-label": "Editor controls",
+  },
+  render: (args) => (
+    <Toolbar {...args}>
       <ToolbarGroup>
         <Button variant="ghost">Bold</Button>
         <Button variant="ghost">Italic</Button>

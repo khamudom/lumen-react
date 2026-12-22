@@ -1,0 +1,28 @@
+import { Meta, Controls, Primary } from "@storybook/blocks";
+import * as ProgressStories from "./Progress.stories";
+
+<Meta of={ProgressStories} name="Overview" />
+
+# Progress
+
+**What:** Determinate progress bar. `value` is clamped to 0–100. `label` names the bar for assistive tech and defaults to `"Progress"`.
+
+## Do
+
+- Provide a meaningful `label`.
+- Pass a current `value` between 0 and 100.
+
+## Don't
+
+- Don't use it without a name.
+- Don't use Progress for a busy button; set `loading` on `Button`.
+
+## API
+
+Native HTML attributes are forwarded where the component extends them. The root uses `role="progressbar"`.
+
+<Controls />
+
+## Example
+
+<Primary />

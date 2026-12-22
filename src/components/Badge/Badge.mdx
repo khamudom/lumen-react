@@ -1,0 +1,32 @@
+import { Meta, Controls, Primary, Canvas } from "@storybook/blocks";
+import * as BadgeStories from "./Badge.stories";
+
+<Meta of={BadgeStories} name="Overview" />
+
+# Badge
+
+**What:** Compact status label with a `variant` (`default`, `primary`, `success`, `danger`, `warning`) and an `appearance` (`filled`, `tint`, `outline`, `ghost`).
+
+## Do
+
+- Keep labels to a word or two.
+- Choose `variant` for meaning, and `appearance` for visual weight.
+
+## Don't
+
+- Don't use it for long phrases.
+- Don't use Badge as a button or link.
+
+## API
+
+Native HTML attributes are forwarded where the component extends them.
+
+<Controls />
+
+## Example
+
+<Primary />
+
+## Appearances
+
+<Canvas of={BadgeStories.AllAppearances} />

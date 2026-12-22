@@ -4,15 +4,23 @@ import { Avatar, AvatarFallback, AvatarImage } from "./Avatar";
 const meta: Meta<typeof Avatar> = {
   title: "Components/Avatar",
   component: Avatar,
-  tags: ["autodocs"],
+  argTypes: {
+    size: {
+      control: "select",
+      options: ["sm", "md", "lg"],
+    },
+  },
 };
 
 export default meta;
 type Story = StoryObj<typeof Avatar>;
 
 export const WithImage: Story = {
-  render: () => (
-    <Avatar>
+  args: {
+    size: "md",
+  },
+  render: (args) => (
+    <Avatar {...args}>
       <AvatarImage
         src="https://api.dicebear.com/9.x/personas/svg?seed=Emery"
         alt="Emery Johnson"

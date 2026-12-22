@@ -4,14 +4,15 @@ import { Skeleton } from "./Skeleton";
 const meta: Meta<typeof Skeleton> = {
   title: "Components/Skeleton",
   component: Skeleton,
-  tags: ["autodocs"],
 };
 
 export default meta;
 type Story = StoryObj<typeof Skeleton>;
 
 export const Default: Story = {
-  render: () => <Skeleton style={{ width: "12rem", height: "1rem" }} />,
+  args: {
+    style: { width: "12rem", height: "1rem" },
+  },
 };
 
 export const CardPlaceholder: Story = {

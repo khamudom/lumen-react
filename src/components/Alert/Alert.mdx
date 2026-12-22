@@ -1,0 +1,30 @@
+import { Meta, Controls, Primary } from "@storybook/blocks";
+import * as AlertStories from "./Alert.stories";
+
+<Meta of={AlertStories} name="Overview" />
+
+# Alert
+
+**What:** Inline feedback with a `variant` (`default`, `destructive`), composed from `AlertTitle` and `AlertDescription`. Renders with `role="alert"`.
+
+## Do
+
+- Use it to announce an error or status in the page flow; the alert is the announcement.
+- Pick the variant that matches the message severity.
+- Compose the title and body with `AlertTitle` and `AlertDescription`.
+
+## Don't
+
+- Don't move focus when an async error appears.
+- Don't use Alert for a page-level notice that can be dismissed; use `Banner`.
+- Don't use Alert for a transient confirmation; use `Toast`.
+
+## API
+
+Native HTML attributes are forwarded where the component extends them.
+
+<Controls />
+
+## Example
+
+<Primary />

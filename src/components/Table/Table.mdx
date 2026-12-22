@@ -1,0 +1,28 @@
+import { Meta, Controls, Primary } from "@storybook/blocks";
+import * as TableStories from "./Table.stories";
+
+<Meta of={TableStories} name="Overview" />
+
+# Table
+
+**What:** Semantic table composed from `TableHeader`, `TableBody`, `TableFooter`, `TableRow`, `TableHead`, `TableCell`, and `TableCaption`. The table sits in a horizontally scrollable wrapper.
+
+## Do
+
+- Use `TableHead` for column headers.
+- Provide a `TableCaption` when the table needs a name.
+
+## Don't
+
+- Don't use Table for layout.
+- Don't replace header cells with styled body cells.
+
+## API
+
+Native table attributes are forwarded on each part.
+
+<Controls />
+
+## Example
+
+<Primary />

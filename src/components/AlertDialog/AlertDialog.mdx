@@ -1,0 +1,33 @@
+import { Meta, Controls, Primary } from "@storybook/blocks";
+import * as AlertDialogStories from "./AlertDialog.stories";
+
+<Meta of={AlertDialogStories} name="Overview" />
+
+# AlertDialog
+
+**What:** Modal confirmation with Cancel and action buttons. `open` is required. Overlay click does not dismiss it. Escape cancels.
+
+## Do
+
+- Use it when the user must confirm or cancel.
+- Set `destructive` for irreversible actions.
+- Handle `onAction` and `onCancel` in the host.
+
+## Don't
+
+- Don't use AlertDialog for ordinary editing; use `Dialog`.
+- Don't omit a title for a confirmation.
+
+## Keyboard
+
+Tab cycles inside the dialog. Escape cancels and closes it.
+
+## API
+
+Native dialog attributes are forwarded except `title`. `cancelLabel` defaults to `"Cancel"` and `actionLabel` defaults to `"Continue"`.
+
+<Controls />
+
+## Example
+
+<Primary />

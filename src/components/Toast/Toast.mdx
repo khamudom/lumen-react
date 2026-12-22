@@ -1,0 +1,30 @@
+import { Meta, Controls, Primary } from "@storybook/blocks";
+import * as ToastStories from "./Toast.stories";
+
+<Meta of={ToastStories} name="Overview" />
+
+# Toast
+
+**What:** Transient notification with a `variant` (`default`, `success`, `warning`, `danger`), optional `title`, `description`, and `action`. Danger uses `role="alert"`; other variants use `role="status"`. Pass `onClose` to show a dismiss button.
+
+## Do
+
+- Use it for a short confirmation or status that does not need a decision.
+- Pick the variant that matches the message severity.
+- Handle dismiss and timing in the host.
+
+## Don't
+
+- Don't move focus when a toast appears.
+- Don't put a required decision only in a toast; use `AlertDialog`.
+- Don't use Toast for a page-level notice; use `Banner`.
+
+## API
+
+Native HTML attributes are forwarded where the component extends them, except `title`.
+
+<Controls />
+
+## Example
+
+<Primary />

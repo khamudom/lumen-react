@@ -1,0 +1,28 @@
+import { Meta, Controls, Primary } from "@storybook/blocks";
+import * as PaginationStories from "./Pagination.stories";
+
+<Meta of={PaginationStories} name="Overview" />
+
+# Pagination
+
+**What:** Page navigation composed from `PaginationContent`, `PaginationItem`, `PaginationLink`, `PaginationPrevious`, `PaginationNext`, and `PaginationEllipsis`. The root is a `nav` named `"pagination"`.
+
+## Do
+
+- Mark the current page with `isActive` on `PaginationLink`.
+- Give previous and next links real destinations.
+
+## Don't
+
+- Don't use Pagination for in-page tabs; use `Tabs`.
+- Don't omit the current page from the set of links.
+
+## API
+
+Native HTML attributes are forwarded where the component extends them. Previous and next default to the labels `"Previous"` and `"Next"`.
+
+<Controls />
+
+## Example
+
+<Primary />

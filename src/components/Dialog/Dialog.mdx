@@ -1,0 +1,33 @@
+import { Meta, Controls, Primary } from "@storybook/blocks";
+import * as DialogStories from "./Dialog.stories";
+
+<Meta of={DialogStories} name="Overview" />
+
+# Dialog
+
+**What:** Modal dialog rendered in a portal. `open` is required. `heading` and `description` label the dialog. Focus is trapped while it is open, Escape closes it, and overlay click closes it unless `disableOverlayClose` is set.
+
+## Do
+
+- Control `open` from the host and handle `onOpenChange`.
+- Provide a `heading`.
+- Keep the triggering control on the page so focus can return to it.
+
+## Don't
+
+- Don't use Dialog for a confirmation that must be answered; use `AlertDialog`.
+- Don't open a dialog without a way to close it.
+
+## Keyboard
+
+Tab cycles inside the dialog. Escape closes it. Focus returns to the trigger unless `returnFocus` is false.
+
+## API
+
+Native dialog attributes are forwarded. `returnFocusRef` overrides the element that receives focus on close.
+
+<Controls />
+
+## Example
+
+<Primary />
