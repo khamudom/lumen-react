@@ -35,6 +35,25 @@ describe("Tabs", () => {
     expect(screen.getByText("Second panel")).toBeInTheDocument();
   });
 
+  it("renders a decorative indicator for the selected tab", () => {
+    render(
+      <Tabs defaultValue="one">
+        <TabsList>
+          <TabsTrigger value="one">One</TabsTrigger>
+          <TabsTrigger value="two">Two</TabsTrigger>
+        </TabsList>
+        <TabsContent value="one">First panel</TabsContent>
+        <TabsContent value="two">Second panel</TabsContent>
+      </Tabs>,
+    );
+
+    const indicator = screen
+      .getByRole("tablist")
+      .querySelector(".lumen-tabs__indicator");
+    expect(indicator).toBeInTheDocument();
+    expect(indicator).toHaveAttribute("aria-hidden", "true");
+  });
+
   it("forwards ref on Tabs root", () => {
     const ref = { current: null as HTMLDivElement | null };
     render(

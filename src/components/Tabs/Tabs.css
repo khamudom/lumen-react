@@ -7,6 +7,7 @@
 }
 
 .lumen-tabs__list {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: flex-start;
@@ -16,7 +17,24 @@
   border-radius: var(--lumen-radius-md);
 }
 
+.lumen-tabs__indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--lumen-color-background);
+  border-radius: var(--lumen-radius-sm);
+  box-shadow: var(--lumen-shadow-sm);
+  transition:
+    transform var(--lumen-transition-normal),
+    width var(--lumen-transition-normal),
+    height var(--lumen-transition-normal);
+}
+
 .lumen-tabs__trigger {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -30,10 +48,7 @@
   border: 1px solid transparent;
   border-radius: var(--lumen-radius-sm);
   cursor: pointer;
-  transition:
-    background-color var(--lumen-transition-fast),
-    color var(--lumen-transition-fast),
-    box-shadow var(--lumen-transition-fast);
+  transition: color var(--lumen-transition-fast);
 }
 
 .lumen-tabs__trigger:hover:not(:disabled) {
@@ -48,8 +63,6 @@
 .lumen-tabs__trigger--active,
 .lumen-tabs__trigger[data-state="active"] {
   color: var(--lumen-color-text);
-  background: var(--lumen-color-background);
-  box-shadow: var(--lumen-shadow-sm);
 }
 
 .lumen-tabs__trigger:disabled {
@@ -62,4 +75,10 @@
   font-size: var(--lumen-font-size-sm);
   line-height: var(--lumen-line-height);
   color: var(--lumen-color-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lumen-tabs__indicator {
+    transition: none;
+  }
 }

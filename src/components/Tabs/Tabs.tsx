@@ -3,14 +3,62 @@ import {
   forwardRef,
   useContext,
   useId,
+  useLayoutEffect,
   useMemo,
+  useRef,
   useState,
   type ButtonHTMLAttributes,
   type HTMLAttributes,
   type ReactNode,
 } from "react";
 import { cn } from "../../utils/cn";
+import { mergeRefs } from "../../utils/mergeRefs";
 import "./Tabs.css";
+
+interface TabIndicatorRect {
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+}
+
+function getTabIndicatorRect(list: HTMLElement): TabIndicatorRect | null {
+  const activeTab = list.querySelector<HTMLElement>(
+    '[role="tab"][data-state="active"]',
+  );
+  if (!activeTab) {
+    return null;
+  }
+
+  const listRect = list.getBoundingClientRect();
+  const tabRect = activeTab.getBoundingClientRect();
+
+  return {
+    left: tabRect.left - listRect.left - list.clientLeft,
+    top: tabRect.top - listRect.top - list.clientTop,
+    width: tabRect.width,
+    height: tabRect.height,
+  };
+}
+
+function sameIndicatorRect(
+  current: TabIndicatorRect | null,
+  next: TabIndicatorRect | null,
+) {
+  if (current === next) {
+    return true;
+  }
+  if (!current || !next) {
+    return false;
+  }
+
+  return (
+    current.left === next.left &&
+    current.top === next.top &&
+    current.width === next.width &&
+    current.height === next.height
+  );
+}
 
 interface TabsContextValue {
   value?: string;
@@ -73,16 +121,95 @@ export const Tabs = forwardRef<HTMLDivElement, TabsProps>(
 Tabs.displayName = "Tabs";
 
 export const TabsList = forwardRef<HTMLDivElement, TabsListProps>(
-  ({ className, children, ...props }, ref) => (
-    <div
-      ref={ref}
-      role="tablist"
-      className={cn("lumen-tabs__list", className)}
-      {...props}
-    >
-      {children}
-    </div>
-  ),
+  ({ className, children, ...props }, ref) => {
+    const context = useContext(TabsContext);
+    const listRef = useRef<HTMLDivElement>(null);
+    const indicatorRectRef = useRef<TabIndicatorRect | null>(null);
+    const [indicator, setIndicator] = useState<TabIndicatorRect | null>(null);
+
+    useLayoutEffect(() => {
+      const list = listRef.current;
+      if (!list) {
+        return;
+      }
+
+      const updateIndicator = () => {
+        const next = getTabIndicatorRect(list);
+        if (sameIndicatorRect(indicatorRectRef.current, next)) {
+          return;
+        }
+        indicatorRectRef.current = next;
+        setIndicator(next);
+      };
+
+      updateIndicator();
+
+      const resizeObserver =
+        typeof ResizeObserver === "undefined"
+          ? null
+          : new ResizeObserver(updateIndicator);
+
+      const observeTabs = () => {
+        if (!resizeObserver) {
+          return;
+        }
+        resizeObserver.disconnect();
+        resizeObserver.observe(list);
+        list
+          .querySelectorAll<HTMLElement>('[role="tab"]')
+          .forEach((tab) => resizeObserver.observe(tab));
+      };
+
+      observeTabs();
+
+      const mutationObserver = new MutationObserver((records) => {
+        const tabsChanged = records.some((record) =>
+          [...record.addedNodes, ...record.removedNodes].some((node) => {
+            if (!(node instanceof HTMLElement)) {
+              return false;
+            }
+            return (
+              node.getAttribute("role") === "tab" ||
+              node.querySelector('[role="tab"]') !== null
+            );
+          }),
+        );
+        if (!tabsChanged) {
+          return;
+        }
+        observeTabs();
+        updateIndicator();
+      });
+      mutationObserver.observe(list, { childList: true });
+
+      return () => {
+        resizeObserver?.disconnect();
+        mutationObserver.disconnect();
+      };
+    }, [children, context?.value]);
+
+    return (
+      <div
+        ref={mergeRefs(ref, listRef)}
+        role="tablist"
+        className={cn("lumen-tabs__list", className)}
+        {...props}
+      >
+        {indicator ? (
+          <span
+            aria-hidden="true"
+            className="lumen-tabs__indicator"
+            style={{
+              width: indicator.width,
+              height: indicator.height,
+              transform: `translate(${indicator.left}px, ${indicator.top}px)`,
+            }}
+          />
+        ) : null}
+        {children}
+      </div>
+    );
+  },
 );
 
 TabsList.displayName = "TabsList";
