@@ -4,7 +4,6 @@ import { RadioGroup, RadioGroupItem } from "./RadioGroup";
 const meta: Meta<typeof RadioGroup> = {
   title: "Components/RadioGroup",
   component: RadioGroup,
-  tags: ["autodocs"],
   argTypes: {
     orientation: {
       control: "radio",
@@ -17,8 +16,13 @@ export default meta;
 type Story = StoryObj<typeof RadioGroup>;
 
 export const Default: Story = {
-  render: () => (
-    <RadioGroup defaultValue="standard" aria-label="Shipping speed">
+  args: {
+    defaultValue: "standard",
+    orientation: "vertical",
+    "aria-label": "Shipping speed",
+  },
+  render: (args) => (
+    <RadioGroup {...args}>
       <RadioGroupItem
         value="standard"
         label="Standard"

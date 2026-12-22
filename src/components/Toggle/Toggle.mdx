@@ -1,0 +1,28 @@
+import { Meta, Controls, Primary } from "@storybook/blocks";
+import * as ToggleStories from "./Toggle.stories";
+
+<Meta of={ToggleStories} name="Overview" />
+
+# Toggle
+
+**What:** Two-state button with `aria-pressed`. Variants are `default` and `outline`. Use `pressed` / `onPressedChange` when controlled, or `defaultPressed` when uncontrolled.
+
+## Do
+
+- Give icon-only toggles an accessible name.
+- Use Toggle for a pressed tool state, such as bold or italic.
+
+## Don't
+
+- Don't use Toggle for a form setting that is submitted later; use `Checkbox` or `Switch`.
+- Don't use Toggle as a substitute for `Tabs`.
+
+## API
+
+Native button attributes are forwarded. `type` defaults to `button`.
+
+<Controls />
+
+## Example
+
+<Primary />

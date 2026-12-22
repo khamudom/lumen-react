@@ -1,0 +1,28 @@
+import { Meta, Controls, Primary } from "@storybook/blocks";
+import * as SeparatorStories from "./Separator.stories";
+
+<Meta of={SeparatorStories} name="Overview" />
+
+# Separator
+
+**What:** Horizontal or vertical rule. Decorative by default (`role="none"`). Set `decorative={false}` to expose `role="separator"`.
+
+## Do
+
+- Leave `decorative` on when the line is only visual.
+- Set `orientation="vertical"` in a horizontal stack, and give the parent a height.
+
+## Don't
+
+- Don't use Separator as a substitute for spacing.
+- Don't put interactive content inside it.
+
+## API
+
+Native HTML attributes are forwarded where the component extends them.
+
+<Controls />
+
+## Example
+
+<Primary />

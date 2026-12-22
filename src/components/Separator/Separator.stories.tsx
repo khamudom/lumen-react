@@ -4,17 +4,19 @@ import { Separator } from "./Separator";
 const meta: Meta<typeof Separator> = {
   title: "Components/Separator",
   component: Separator,
-  tags: ["autodocs"],
 };
 
 export default meta;
 type Story = StoryObj<typeof Separator>;
 
 export const Horizontal: Story = {
-  render: () => (
+  args: {
+    orientation: "horizontal",
+  },
+  render: (args) => (
     <div style={{ width: "100%" }}>
       <p>Above</p>
-      <Separator />
+      <Separator {...args} />
       <p>Below</p>
     </div>
   ),

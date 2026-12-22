@@ -5,7 +5,6 @@ import { Banner, BannerDescription, BannerTitle } from "./Banner";
 const meta: Meta<typeof Banner> = {
   title: "Components/Banner",
   component: Banner,
-  tags: ["autodocs"],
   argTypes: {
     variant: {
       control: "select",
@@ -18,8 +17,11 @@ export default meta;
 type Story = StoryObj<typeof Banner>;
 
 export const Default: Story = {
-  render: () => (
-    <Banner>
+  args: {
+    variant: "default",
+  },
+  render: (args) => (
+    <Banner {...args}>
       <BannerTitle>Heads up</BannerTitle>
       <BannerDescription>
         You can add components to your app using the CLI.
@@ -32,7 +34,9 @@ export const Warning: Story = {
   render: () => (
     <Banner variant="warning">
       <BannerTitle>API preview mode</BannerTitle>
-      <BannerDescription>API mock fallbacks disabled · prototype sections hidden</BannerDescription>
+      <BannerDescription>
+        API mock fallbacks disabled · prototype sections hidden
+      </BannerDescription>
       <BannerDescription>
         Green &apos;Live API&apos; badges mark real World Cup API data. Toggle flags in
         src/config/dataSource.ts.
@@ -46,13 +50,17 @@ export const Dismissible: Story = {
     const [open, setOpen] = useState(true);
 
     if (!open) {
-      return <p style={{ padding: "1rem" }}>Banner dismissed. Refresh the story to reset.</p>;
+      return (
+        <p style={{ padding: "1rem" }}>Banner dismissed. Refresh the story to reset.</p>
+      );
     }
 
     return (
       <Banner variant="warning" onDismiss={() => setOpen(false)}>
         <BannerTitle>API preview mode</BannerTitle>
-        <BannerDescription>API mock fallbacks disabled · prototype sections hidden</BannerDescription>
+        <BannerDescription>
+          API mock fallbacks disabled · prototype sections hidden
+        </BannerDescription>
       </Banner>
     );
   },

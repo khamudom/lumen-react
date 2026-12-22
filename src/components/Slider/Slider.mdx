@@ -1,0 +1,29 @@
+import { Meta, Controls, Primary } from "@storybook/blocks";
+import * as SliderStories from "./Slider.stories";
+
+<Meta of={SliderStories} name="Overview" />
+
+# Slider
+
+**What:** Native range input with an optional visible `label`, `helperText`, and `error`. Defaults to `min` 0, `max` 100, and `step` 1.
+
+## Do
+
+- Provide a visible `label`.
+- Set `min`, `max`, and `step` for the value range.
+- Use `helperText` and `error`; they wire `aria-describedby`, and `error` sets `aria-invalid`.
+
+## Don't
+
+- Don't use Slider when the exact value must be typed; use `Input`.
+- Don't move focus when an error appears.
+
+## API
+
+Native input attributes are forwarded except `type`.
+
+<Controls />
+
+## Example
+
+<Primary />

@@ -5,7 +5,6 @@ import { Toast } from "./Toast";
 const meta: Meta<typeof Toast> = {
   title: "Components/Toast",
   component: Toast,
-  tags: ["autodocs"],
   argTypes: {
     variant: {
       control: "select",

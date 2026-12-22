@@ -1,0 +1,32 @@
+import { Meta, Controls, Primary, Canvas } from "@storybook/blocks";
+import * as AvatarStories from "./Avatar.stories";
+
+<Meta of={AvatarStories} name="Overview" />
+
+# Avatar
+
+**What:** Circular identity mark in `sm`, `md`, or `lg`. Compose `AvatarImage` with `AvatarFallback`. The fallback shows until the image loads, and again if the image fails.
+
+## Do
+
+- Pass a meaningful `alt` on `AvatarImage`.
+- Put initials or another short fallback in `AvatarFallback`.
+
+## Don't
+
+- Don't leave the image without alternative text when the avatar is the only identity cue.
+- Don't rely on the image alone to convey identity.
+
+## API
+
+Native HTML attributes are forwarded where the component extends them. `AvatarImage` accepts image attributes.
+
+<Controls />
+
+## Example
+
+<Primary />
+
+## Sizes
+
+<Canvas of={AvatarStories.Sizes} />

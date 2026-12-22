@@ -1,0 +1,29 @@
+import { Meta, Controls, Primary } from "@storybook/blocks";
+import * as SwitchStories from "./Switch.stories";
+
+<Meta of={SwitchStories} name="Overview" />
+
+# Switch
+
+**What:** On/off control. A native checkbox with `role="switch"`, an optional visible `label`, and optional `helperText`.
+
+## Do
+
+- Provide a visible `label`.
+- Use `checked` or `defaultChecked` with `onChange` the same way as a checkbox.
+- Use `helperText`; it wires `aria-describedby`.
+
+## Don't
+
+- Don't use Switch for a choice among several options; use `RadioGroup`.
+- Don't use Switch when the change should wait for a form submit; use `Checkbox`.
+
+## API
+
+Native checkbox attributes are forwarded except `type`. `role` stays `switch`.
+
+<Controls />
+
+## Example
+
+<Primary />

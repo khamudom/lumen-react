@@ -1,0 +1,33 @@
+import { Meta, Controls, Primary } from "@storybook/blocks";
+import * as PopoverStories from "./Popover.stories";
+
+<Meta of={PopoverStories} name="Overview" />
+
+# Popover
+
+**What:** Non-modal overlay anchored to its trigger. Compose `PopoverTrigger` and `PopoverContent`. Escape and outside pointer presses dismiss it, and focus is not trapped.
+
+## Do
+
+- Use Popover for supplementary content next to a control.
+- Set `hasPopup="menu"` on the trigger when the content is a `Menu`.
+- Use `side` and `align` on `PopoverContent` to place it.
+
+## Don't
+
+- Don't use Popover when the content should stay in the page flow; use `Collapsible`.
+- Don't trap focus in a popover; use `Dialog` for modal work.
+
+## Keyboard
+
+Escape closes it. When `hasPopup="menu"`, arrow keys open the menu and move into the items.
+
+## API
+
+`open` / `defaultOpen` / `onOpenChange` control visibility. `PopoverContent` defaults to `side="bottom"` and `align="start"`.
+
+<Controls />
+
+## Example
+
+<Primary />

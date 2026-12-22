@@ -1,0 +1,28 @@
+import { Meta, Controls, Primary } from "@storybook/blocks";
+import * as CollapsibleStories from "./Collapsible.stories";
+
+<Meta of={CollapsibleStories} name="Overview" />
+
+# Collapsible
+
+**What:** Single disclosure that stays in the page flow. Compose `CollapsibleTrigger` and `CollapsibleContent`. The trigger sets `aria-expanded` and `aria-controls`.
+
+## Do
+
+- Use it when extra content should expand in place.
+- Use `defaultOpen` when uncontrolled, or `open` with `onOpenChange` when controlled.
+
+## Don't
+
+- Don't use Collapsible for an overlay menu; use `Popover` with `Menu`.
+- Don't use it for a set of mutually exclusive sections; use `Accordion`.
+
+## API
+
+Native HTML attributes are forwarded where the component extends them.
+
+<Controls />
+
+## Example
+
+<Primary />

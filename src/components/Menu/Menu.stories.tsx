@@ -18,7 +18,6 @@ import {
 const meta: Meta<typeof Menu> = {
   title: "Components/Menu",
   component: Menu,
-  tags: ["autodocs"],
   parameters: {
     docs: {
       description: {
@@ -33,8 +32,11 @@ export default meta;
 type Story = StoryObj<typeof Menu>;
 
 export const Default: Story = {
-  render: () => (
-    <Menu aria-label="Document actions">
+  args: {
+    "aria-label": "Document actions",
+  },
+  render: (args) => (
+    <Menu {...args}>
       <MenuItem>Rename</MenuItem>
       <MenuItem>Move</MenuItem>
       <MenuItem disabled>Delete</MenuItem>

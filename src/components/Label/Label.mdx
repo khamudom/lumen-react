@@ -1,0 +1,28 @@
+import { Meta, Controls, Primary } from "@storybook/blocks";
+import * as LabelStories from "./Label.stories";
+
+<Meta of={LabelStories} name="Overview" />
+
+# Label
+
+**What:** Native `<label>` for a form control. `disabled` reduces opacity and sets `aria-disabled`.
+
+## Do
+
+- Point `htmlFor` at the control's `id`.
+- Keep the label text specific to the field.
+
+## Don't
+
+- Don't use Label as a heading.
+- Don't rely on Label alone when the field already renders its own `label` prop.
+
+## API
+
+Native label attributes are forwarded.
+
+<Controls />
+
+## Example
+
+<Primary />

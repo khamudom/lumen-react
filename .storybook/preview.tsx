@@ -1,14 +1,15 @@
 /* eslint-disable react-refresh/only-export-components */
 import { useEffect } from "react";
-import type { Preview } from "@storybook/react";
+import type { Decorator, Preview } from "@storybook/react";
 import { applyTheme } from "../src/theme/applyTheme";
 import type { ResolvedTheme } from "../src/theme/types";
 import "../src/styles/tokens.css";
 import "../src/styles/globals.css";
 
-function ThemeDecorator(Story: () => React.ReactNode, context: { globals: { theme?: ResolvedTheme } }) {
-  const theme = context.globals.theme ?? "light";
+const ThemeDecorator: Decorator = (Story, context) => {
+  const theme = (context.globals.theme as ResolvedTheme | undefined) ?? "light";
   const isDark = theme === "dark";
+  const isDocs = context.viewMode === "docs";
 
   useEffect(() => {
     applyTheme(theme);
@@ -23,13 +24,13 @@ function ThemeDecorator(Story: () => React.ReactNode, context: { globals: { them
         color: "var(--lumen-color-text)",
         backgroundColor: "var(--lumen-color-background)",
         padding: "2rem",
-        minHeight: "100vh",
+        minHeight: isDocs ? undefined : "100vh",
       }}
     >
       <Story />
     </div>
   );
-}
+};
 
 const preview: Preview = {
   globalTypes: {
@@ -62,9 +63,13 @@ const preview: Preview = {
     docs: {
       toc: true,
     },
+    options: {
+      storySort: {
+        order: ["Foundation", "Components", "*", ["Overview", "*"]],
+      },
+    },
   },
   decorators: [ThemeDecorator],
-  tags: ["autodocs"],
 };
 
 export default preview;

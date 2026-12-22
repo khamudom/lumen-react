@@ -1,0 +1,30 @@
+import { Meta, Controls, Primary } from "@storybook/blocks";
+import * as CheckboxStories from "./Checkbox.stories";
+
+<Meta of={CheckboxStories} name="Overview" />
+
+# Checkbox
+
+**What:** Native checkbox with an optional visible `label`, `helperText`, and `error`.
+
+## Do
+
+- Provide a visible `label`.
+- Use `helperText` and `error`; they wire `aria-describedby`, and `error` sets `aria-invalid`.
+- Use `checked` or `defaultChecked` with `onChange`.
+
+## Don't
+
+- Don't move focus when an error appears.
+- Don't use Checkbox for an immediate on/off setting; use `Switch`.
+- Don't use Checkbox for a single choice among several options; use `RadioGroup`.
+
+## API
+
+Native checkbox attributes are forwarded except `type`.
+
+<Controls />
+
+## Example
+
+<Primary />

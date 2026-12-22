@@ -1,0 +1,30 @@
+import { Meta, Controls, Primary } from "@storybook/blocks";
+import * as BannerStories from "./Banner.stories";
+
+<Meta of={BannerStories} name="Overview" />
+
+# Banner
+
+**What:** Page-level notice with a `variant` (`default`, `success`, `warning`, `danger`), composed from `BannerTitle` and `BannerDescription`. Danger uses `role="alert"`; other variants use `role="status"`. Pass `onDismiss` to show a dismiss button.
+
+## Do
+
+- Use it for status that applies to the current page or view.
+- Pick the variant that matches the message severity.
+- Handle dismiss in the host; the banner does not hide itself.
+
+## Don't
+
+- Don't move focus when a banner appears.
+- Don't use Banner for a field error; use the field's `error` text.
+- Don't use Banner for a short confirmation; use `Toast`.
+
+## API
+
+Native HTML attributes are forwarded where the component extends them. The dismiss button is rendered only when `onDismiss` is set. `dismissLabel` names that button.
+
+<Controls />
+
+## Example
+
+<Primary />

@@ -1,0 +1,33 @@
+import { Meta, Controls, Primary } from "@storybook/blocks";
+import * as DrawerStories from "./Drawer.stories";
+
+<Meta of={DrawerStories} name="Overview" />
+
+# Drawer
+
+**What:** Modal panel that slides in from the left, or from the right when `right` is set. `open` is required. Focus is trapped while it is open, Escape closes it, and overlay click closes it unless `disableOverlayClose` is set.
+
+## Do
+
+- Control `open` from the host and handle `onOpenChange`.
+- Provide a `heading`.
+- Use a drawer for filters, details, or secondary navigation.
+
+## Don't
+
+- Don't use Drawer for a short confirmation; use `AlertDialog`.
+- Don't open a drawer without a way to close it.
+
+## Keyboard
+
+Tab cycles inside the drawer. Escape closes it. Focus returns to the trigger unless `returnFocus` is false.
+
+## API
+
+Native dialog attributes are forwarded. `returnFocusRef` overrides the element that receives focus on close.
+
+<Controls />
+
+## Example
+
+<Primary />

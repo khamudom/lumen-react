@@ -1,0 +1,29 @@
+import { Meta, Controls, Primary } from "@storybook/blocks";
+import * as TabsStories from "./Tabs.stories";
+
+<Meta of={TabsStories} name="Overview" />
+
+# Tabs
+
+**What:** Switches between views in one place. Compose `TabsList`, `TabsTrigger`, and `TabsContent`. The list uses `role="tablist"`, triggers use `role="tab"`, and the selected panel uses `role="tabpanel"`.
+
+## Do
+
+- Give every trigger and panel a matching `value`.
+- Use `defaultValue` when uncontrolled, or `value` with `onValueChange` when controlled.
+- Name the tab list when the surrounding context does not already name it.
+
+## Don't
+
+- Don't use Tabs to navigate between pages; use links.
+- Don't use Tabs for a form value; use `RadioGroup`.
+
+## API
+
+Native HTML attributes are forwarded where the component extends them.
+
+<Controls />
+
+## Example
+
+<Primary />

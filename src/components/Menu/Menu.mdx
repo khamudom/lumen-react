@@ -1,0 +1,38 @@
+import { Meta, Controls, Primary, Canvas } from "@storybook/blocks";
+import * as MenuStories from "./Menu.stories";
+
+<Meta of={MenuStories} name="Overview" />
+
+# Menu
+
+**What:** List of actions. Compose `MenuItem`, `MenuCheckboxItem`, `MenuRadioGroup`, `MenuSeparator`, and related parts. Put Menu in `Popover` for a menu button, or in `Collapsible` when the actions stay in the page flow.
+
+## Do
+
+- Name the menu with `aria-label` or `aria-labelledby`.
+- Use `MenuTrigger` with a surrounding `Popover`.
+- Use `MenuCheckboxItem` and `MenuRadioItem` for selectable rows.
+
+## Don't
+
+- Don't use Menu to pick a form value that should stay visible; use `Select` or `RadioGroup`.
+- Don't put status or errors in a menu.
+- Don't use the deprecated `Dropdown` for new work.
+
+## Keyboard
+
+Arrow keys move between items. Home and End jump to the ends. Typing jumps to a matching item. Disabled items are skipped.
+
+## API
+
+Native list attributes are forwarded. `orientation` is `vertical` or `horizontal`. `loop` wraps from the last item to the first.
+
+<Controls />
+
+## Example
+
+<Primary />
+
+## Menu button
+
+<Canvas of={MenuStories.MenuButton} />

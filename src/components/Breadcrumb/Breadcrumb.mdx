@@ -1,0 +1,28 @@
+import { Meta, Controls, Primary } from "@storybook/blocks";
+import * as BreadcrumbStories from "./Breadcrumb.stories";
+
+<Meta of={BreadcrumbStories} name="Overview" />
+
+# Breadcrumb
+
+**What:** Navigation trail. The root is a `nav` named by `label` (default `"Breadcrumb"`). Compose `BreadcrumbItem`, `BreadcrumbLink`, and `BreadcrumbSeparator`. Mark the current page with `current`.
+
+## Do
+
+- Link every ancestor page.
+- Mark the current page and leave it unlinked, or mark the current link with `current`.
+
+## Don't
+
+- Don't use Breadcrumb as the only way to reach a parent page if the hierarchy is deep and the trail is truncated without a substitute.
+- Don't hide the current page from the trail.
+
+## API
+
+Native HTML attributes are forwarded where the component extends them. Separators are hidden from assistive tech.
+
+<Controls />
+
+## Example
+
+<Primary />

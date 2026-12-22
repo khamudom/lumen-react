@@ -12,7 +12,6 @@ import {
 const meta: Meta<typeof Card> = {
   title: "Components/Card",
   component: Card,
-  tags: ["autodocs"],
   parameters: {
     docs: {
       description: {
@@ -26,8 +25,12 @@ export default meta;
 type Story = StoryObj<typeof Card>;
 
 export const Default: Story = {
-  render: () => (
-    <Card style={{ maxWidth: 360 }}>
+  args: {
+    interactive: false,
+    noPadding: false,
+  },
+  render: (args) => (
+    <Card {...args} style={{ maxWidth: 360 }}>
       <CardHeader>
         <CardTitle>Total users</CardTitle>
         <CardDescription>Compared to last month</CardDescription>

@@ -9,7 +9,6 @@ import {
 const meta: Meta<typeof Accordion> = {
   title: "Components/Accordion",
   component: Accordion,
-  tags: ["autodocs"],
   parameters: {
     docs: {
       description: {
@@ -24,8 +23,12 @@ export default meta;
 type Story = StoryObj<typeof Accordion>;
 
 export const Default: Story = {
-  render: () => (
-    <Accordion defaultValue="features" collapsible>
+  args: {
+    defaultValue: "features",
+    collapsible: true,
+  },
+  render: (args) => (
+    <Accordion {...args}>
       <AccordionItem value="features">
         <AccordionTrigger>Features</AccordionTrigger>
         <AccordionContent>Composable primitives with Lumen styling.</AccordionContent>
